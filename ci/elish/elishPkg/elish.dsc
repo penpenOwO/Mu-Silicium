@@ -190,7 +190,7 @@
   #
   UniXNUPkg/Application/UniXNU/UniXNU.inf
   UniXNUPkg/Driver/UniXNUDxe/UniXNUDxe.inf
-  shengPkg/Drivers/ShengBootMemoryDxe/ShengBootMemoryDxe.inf
+  # [elish] 外部设备包缺失，本地构建时停用: shengPkg/Drivers/ShengBootMemoryDxe/ShengBootMemoryDxe.inf
   # Documented as required (docs/porting/uefi-firmware.md): publishes the Mu-Silicium FDT
   # initrd as a read-only block device. sheng's DXE.inc carries this next to ShengBootMemoryDxe,
   # i.e. the two are not alternatives.
