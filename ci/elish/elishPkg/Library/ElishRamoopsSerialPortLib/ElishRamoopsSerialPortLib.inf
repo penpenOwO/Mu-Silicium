@@ -1,0 +1,28 @@
+## @file
+# ElishRamoopsSerialPortLib - EDK II console into the ramoops console zone.
+#
+# Route SerialPortLib at the 0xB0000000 persistent ram console so that every DEBUG() in the
+# firmware ends up in /sys/fs/pstore/console-ramoops-0 on the next normal boot. This board has
+# no UART and the UEFI framebuffer is not initialised during bring-up, so this is the only
+# channel that survives a hang.
+#
+# SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = ElishRamoopsSerialPortLib
+  FILE_GUID                      = 7C1E4A62-9B3D-4F58-A0C6-2D8E5B4F1A37
+  MODULE_TYPE                    = BASE
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = SerialPortLib
+
+[Sources]
+  ElishRamoopsSerialPortLib.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  DebugLib
+  IoLib
