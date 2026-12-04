@@ -60,7 +60,7 @@ jobs:
         run: stuart_update -c Platforms/Xiaomi/elishPkg/DeviceBuild.py
 
       - name: Build elish UEFI
-        run: python3 build_uefi.py -d elish -r RELEASE
+        run: python3 build_uefi.py -d elish -r DEBUG
 
       - name: Collect artifacts
         if: always()
