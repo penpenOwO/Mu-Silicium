@@ -1,0 +1,68 @@
+name: Build UEFI for elish
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["main"]
+    paths:
+      - "ci/elish/**"
+      - ".github/workflows/build-elish.yml"
+
+env:
+  CI_BUILD: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 1
+
+      - name: Overlay elish files
+        run: |
+          set -e
+          mkdir -p Platforms/Xiaomi
+          rm -rf Platforms/Xiaomi/elishPkg
+          cp -r ci/elish/elishPkg Platforms/Xiaomi/elishPkg
+          cp ci/elish/elish.toml Resources/Configs/elish.toml
+          mkdir -p Binaries/elish/RawFiles
+          cp ci/elish/RawFiles/uefiplat.cfg Binaries/elish/RawFiles/uefiplat.cfg
+          echo "--- 已放置 ---"
+          ls -l Resources/Configs/elish.toml
+          ls -l Binaries/elish/RawFiles/uefiplat.cfg
+          ls -1 Platforms/Xiaomi/elishPkg
+
+      - name: Set up toolchain
+        run: bash ./setup_env.sh -p apt
+
+      - name: Python dependencies
+        run: python3 -m pip install --break-system-packages -r pip-requirements.txt
+
+      - name: Fetch external dependencies
+        run: stuart_update -c Platforms/Xiaomi/elishPkg/DeviceBuild.py
+
+      - name: Build elish UEFI
+        run: python3 build_uefi.py -d elish -r RELEASE
+
+      - name: Collect artifacts
+        if: always()
+        run: |
+          mkdir -p out
+          cp -v Mu-* out/ 2>/dev/null || true
+          cp -v Build/BUILDLOG_*.txt out/ 2>/dev/null || true
+          cp -v Build/UPDATE_LOG.txt out/ 2>/dev/null || true
+          ls -l out || true
+
+      - name: Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: elish-uefi
+          path: out/
+          if-no-files-found: warn
+          compression-level: 6
