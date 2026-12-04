@@ -31,7 +31,7 @@ APRIORI DXE {
   INF MdeModulePkg/Universal/Disk/UnicodeCollation/EnglishDxe/EnglishDxe.inf
   INF MdeModulePkg/Universal/Disk/DiskIoDxe/DiskIoDxe.inf
   INF FatPkg/EnhancedFatDxe/Fat.inf
-  INF shengPkg/Drivers/ShengBootMemoryDxe/ShengBootMemoryDxe.inf
+  # [elish] shengPkg 不在 Mu-Silicium 中，本地构建停用: INF shengPkg/Drivers/ShengBootMemoryDxe/ShengBootMemoryDxe.inf
   INF DarwinBootPkg/Driver/DarwinBoot.inf
   INF MdeModulePkg/Universal/BdsDxe/BdsDxe.inf
   INF MdeModulePkg/Universal/Console/ConPlatformDxe/ConPlatformDxe.inf
