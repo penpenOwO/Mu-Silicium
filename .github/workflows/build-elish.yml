@@ -32,9 +32,12 @@ jobs:
           cp ci/elish/elish.toml Resources/Configs/elish.toml
           mkdir -p Binaries/elish/RawFiles
           cp ci/elish/RawFiles/* Binaries/elish/RawFiles/
+          mkdir -p Resources/DTBs
+          cp ci/elish/DTBs/* Resources/DTBs/
           echo "--- overlay done ---"
           ls -l Resources/Configs/elish.toml
           echo "RawFiles: $(ls -1 Binaries/elish/RawFiles | wc -l) 个"
+          ls -l Resources/DTBs/elish.dtb
 
       - name: Fetch UniXNUPkg and DarwinBootPkg
         run: |
