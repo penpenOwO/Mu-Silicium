@@ -53,7 +53,7 @@
   INF FatPkg/EnhancedFatDxe/Fat.inf
 
   # --- UniXNU: the payload block device, the XNU loader, the boot manager registrar (umi.fdf:42-43) ---
-  INF shengPkg/Drivers/ShengBootMemoryDxe/ShengBootMemoryDxe.inf
+  # [elish] shengPkg 不在 Mu-Silicium 中，本地构建停用: INF shengPkg/Drivers/ShengBootMemoryDxe/ShengBootMemoryDxe.inf
   INF DarwinBootPkg/Driver/DarwinBoot.inf
   # UniXNUDxe is NOT listed here either: elish.fdf already has it next to the UniXNU application
   # (umi.fdf:42-43 does the same). Listing it twice is the duplicate-GUID failure above.
