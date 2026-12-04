@@ -157,6 +157,11 @@
   #
   RamLogLib|elishPkg/Library/RamoopsLogLib/RamoopsLogLib.inf
 
+  # EDK II console -> ramoops console zone. Board has no UART and the UEFI framebuffer is
+  # not initialised during bring-up, so every DEBUG() goes to 0xB0000000 and is read back
+  # from /sys/fs/pstore/console-ramoops-0 after the next normal boot.
+  SerialPortLib|elishPkg/Library/ElishRamoopsSerialPortLib/ElishRamoopsSerialPortLib.inf
+
   #
   # Null platform libraries — copied from umi.dsc:55-62. UniXNU owns BDS/ACPI/RamManager here, and the
   # null implementations are what the hardware-proven configuration uses.
