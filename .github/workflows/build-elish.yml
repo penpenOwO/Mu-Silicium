@@ -36,17 +36,19 @@ jobs:
           ls -l Resources/Configs/elish.toml
           ls -l Binaries/elish/RawFiles/uefiplat.cfg
 
-      - name: Fetch UniXNUPkg
+      - name: Fetch UniXNUPkg and DarwinBootPkg
         run: |
           set -e
           git clone --depth 1 https://github.com/UniXNU/UniXNU.git /tmp/unixnu
-          rm -rf UniXNUPkg
+          rm -rf UniXNUPkg DarwinBootPkg
           cp -r /tmp/unixnu/package/UniXNUPkg ./UniXNUPkg
-          echo "--- UniXNUPkg ---"
+          git clone --depth 1 https://github.com/UniXNU/DarwinBoot.git /tmp/darwinboot
+          cp -r /tmp/darwinboot/DarwinBootPkg ./DarwinBootPkg
+          echo "--- check ---"
           ls -1 UniXNUPkg
-          ls -1 UniXNUPkg/Library
-          ls -1 UniXNUPkg/Driver
-          test -f UniXNUPkg/Library/UniXNULib/UniXNULib.inf && echo "INF OK"
+          ls -1 DarwinBootPkg
+          test -f UniXNUPkg/Library/UniXNULib/UniXNULib.inf && echo "UniXNULib OK"
+          test -f DarwinBootPkg/Driver/DarwinBoot.inf && echo "DarwinBoot OK"
 
       - name: Set up toolchain
         run: bash ./setup_env.sh -p apt
