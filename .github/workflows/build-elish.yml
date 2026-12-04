@@ -31,10 +31,10 @@ jobs:
           cp -r ci/elish/elishPkg Platforms/Xiaomi/elishPkg
           cp ci/elish/elish.toml Resources/Configs/elish.toml
           mkdir -p Binaries/elish/RawFiles
-          cp ci/elish/RawFiles/uefiplat.cfg Binaries/elish/RawFiles/uefiplat.cfg
+          cp ci/elish/RawFiles/* Binaries/elish/RawFiles/
           echo "--- overlay done ---"
           ls -l Resources/Configs/elish.toml
-          ls -l Binaries/elish/RawFiles/uefiplat.cfg
+          echo "RawFiles: $(ls -1 Binaries/elish/RawFiles | wc -l) 个"
 
       - name: Fetch UniXNUPkg and DarwinBootPkg
         run: |
