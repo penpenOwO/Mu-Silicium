@@ -34,6 +34,7 @@ jobs:
           cp ci/elish/RawFiles/* Binaries/elish/RawFiles/
           mkdir -p Resources/DTBs
           cp ci/elish/DTBs/* Resources/DTBs/
+          cp ci/shared/SimpleFbDxe/SimpleFb.c Silicon/Silicium/SiliciumPkg/Drivers/SimpleFbDxe/SimpleFb.c
           echo "--- overlay done ---"
           ls -l Resources/Configs/elish.toml
           echo "RawFiles: $(ls -1 Binaries/elish/RawFiles | wc -l) 个"
