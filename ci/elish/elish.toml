@@ -52,7 +52,11 @@ base = 0x9fc00000
 size = 0x300000                          # 3 MiB = 0x300000 / 0x1000 = 768 blocks (FD_BLOCKS)
 
 [boot_image_kernel]
-kernel_compression = "gzip"              # umi.toml:12-13, pipa.toml, sheng.toml — all three agree
+# CHANGED to "none" (2026-12-04): the reference image that actually reaches the UEFI menu on
+# this exact board (boot-elish-noufs-8g.img, getvar reports "elish-usb-v170") is ~4 MB, which is
+# 3 MiB FD + 944 KB DTB UNCOMPRESSED. Our gzip build is 1.5 MB, boots to the logo and dies. The
+# size match is the evidence: decompression in BootShim is what fails here, not the firmware.
+kernel_compression = "none"              # umi.toml:12-13, pipa.toml, sheng.toml — all three agree
 append_dtb         = true                # ditto; cas sets false because its SoC DTB2 is data-only and ABL
                                          # applies the stock DTBO (cas.toml:14-15 explains it)
 
