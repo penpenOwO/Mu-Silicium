@@ -32,10 +32,21 @@ jobs:
           cp ci/elish/elish.toml Resources/Configs/elish.toml
           mkdir -p Binaries/elish/RawFiles
           cp ci/elish/RawFiles/uefiplat.cfg Binaries/elish/RawFiles/uefiplat.cfg
-          echo "--- 已放置 ---"
+          echo "--- overlay done ---"
           ls -l Resources/Configs/elish.toml
           ls -l Binaries/elish/RawFiles/uefiplat.cfg
-          ls -1 Platforms/Xiaomi/elishPkg
+
+      - name: Fetch UniXNUPkg
+        run: |
+          set -e
+          git clone --depth 1 https://github.com/UniXNU/UniXNU.git /tmp/unixnu
+          rm -rf UniXNUPkg
+          cp -r /tmp/unixnu/package/UniXNUPkg ./UniXNUPkg
+          echo "--- UniXNUPkg ---"
+          ls -1 UniXNUPkg
+          ls -1 UniXNUPkg/Library
+          ls -1 UniXNUPkg/Driver
+          test -f UniXNUPkg/Library/UniXNULib/UniXNULib.inf && echo "INF OK"
 
       - name: Set up toolchain
         run: bash ./setup_env.sh -p apt
