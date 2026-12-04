@@ -160,7 +160,11 @@
   # EDK II console -> ramoops console zone. Board has no UART and the UEFI framebuffer is
   # not initialised during bring-up, so every DEBUG() goes to 0xB0000000 and is read back
   # from /sys/fs/pstore/console-ramoops-0 after the next normal boot.
-  SerialPortLib|elishPkg/Library/ElishRamoopsSerialPortLib/ElishRamoopsSerialPortLib.inf
+  # DISABLED (controlled experiment, 2026-12-04): writing the console to 0xB0000000 made the
+  # board come back to Android FASTER (90 s vs 120 s), which points at that address not being
+  # mapped in the DXE MMU - i.e. the log library was itself the earlier crash. Re-enable only
+  # after moving RAMOOPS_CONSOLE_BASE somewhere the UEFI address map actually covers.
+  # SerialPortLib|elishPkg/Library/ElishRamoopsSerialPortLib/ElishRamoopsSerialPortLib.inf
 
   #
   # Null platform libraries — copied from umi.dsc:55-62. UniXNU owns BDS/ACPI/RamManager here, and the
