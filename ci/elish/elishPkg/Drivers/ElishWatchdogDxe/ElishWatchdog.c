@@ -44,8 +44,8 @@
 
 // Deliberately generous: photographing a panic screen takes seconds, not minutes, and a longer
 // first attempt is cheaper than a reset in the middle of one.
-#define WDT_BARK_MS       100000U
-#define WDT_BITE_MS       120000U
+#define WDT_BARK_MS       600000U
+#define WDT_BITE_MS       660000U
 
 STATIC
 UINT32
